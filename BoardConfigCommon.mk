@@ -20,4 +20,5 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_EROFS := true
 TARGET_COPY_OUT_VENDOR := vendor
 
-DEVICE_MANIFEST_FILE := vendor/apple/a11/etc/vintf/manifest.xml
+# VINTF manifest and vendor SELinux policy come from loi-vendor-a11.
+include vendor/apple/a11/BoardConfigVendor.mk
