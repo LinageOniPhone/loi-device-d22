@@ -1,17 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   iPhone X (d22 / d221) OLED Display Cutout & Status Bar Overlay
-  Panel geometry: 1125x2436 @ 458 dpi (3x scale), notch depth: 90 px
-  Cutout dimensions verified against OrchardLinux devices/d221/screen.json (iOS 20H392)
+  Panel geometry: 1125x2436. Android logical density: 480 dpi (3x scale).
+  Cutout dimensions are initial values for display bring-up.
 -->
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources>
     <string translatable="false" name="config_mainBuiltInDisplayCutout">
         M -313,0 L -313,90 L 313,90 L 313,0 Z
     </string>
     <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
     <dimen name="status_bar_height_portrait">32dp</dimen>
     <dimen name="rounded_corner_radius">39dp</dimen>
-    <bool name="config_supportAutoRotation">true</bool>
-    <bool name="config_automatic_brightness_available">true</bool>
-    <bool name="config_enableHapticTextHandle">true</bool>
 </resources>

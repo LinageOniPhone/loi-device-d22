@@ -1,29 +1,53 @@
-# loi-device-d22 — LineageOS 24 (Android 17) Device Tree for iPhone X (`d22` / `d221`)
+# LineageOS 24 bring-up for Apple iPhone X
 
-This repository is the LineageOS 24 (`android-17`) device tree for the **Apple iPhone X**:
-- **`d22`** (`iPhone10,3`, Global / CDMA+GSM, Qualcomm MDM9655, `apple,herculese` Wi-Fi)
-- **`d221`** (`iPhone10,6`, GSM, Intel XMM7480, `apple,herculesk` Wi-Fi)
+This device tree configures Android 17 image builds for the two Apple A11 iPhone X variants.
 
-Built to pair with:
-- [`LinageOniPhone/loi-cli`](https://github.com/LinageOniPhone/loi-cli) — Rust CLI, `blacktop/ipsw` firmware extractor, GSI inspector, and tethered `checkm8 → PongoOS → m1n1` boot/installer
-- [`LinageOniPhone/loi-kernel-apple`](https://github.com/LinageOniPhone/loi-kernel-apple) — OrchardLinux `apple-16k` kernel + Android 17 config overlay
-- [`LinageOniPhone/loi-vendor-a11`](https://github.com/LinageOniPhone/loi-vendor-a11) — Project Treble `/vendor` tree & mainline-Linux Android AIDL HAL bridges
+| LineageOS product | Board | Apple product ID | Linux device tree |
+| --- | --- | --- | --- |
+| `lineage_d22` | `d22` | `iPhone10,3` | `t8015-d22.dtb` |
+| `lineage_d221` | `d221` | `iPhone10,6` | `t8015-d221.dtb` |
 
-## Key Apple A11 / iPhone X Specifics
+Both products share the 64-bit ARM configuration and the 16 KiB userspace
+alignment required by the port's kernel. The display overlay uses a 480 dpi
+logical density for the 1125 × 2436 panel. Cutout geometry still needs
+on-device validation. [Android 16 KiB page-size documentation](https://source.android.com/docs/core/architecture/16kb-page-size/16kb)
 
-- **16 KiB ARM64 pages:** Apple A11 (`T8015`) requires 16 KiB kernel pages. Unlike Project Sandcastle (Android 10, which required manually patching ART/Bionic/WebView), **Android 17 / LineageOS 24 natively supports 16 KiB pages** (`TARGET_BOOTS_16K := true`, `-z max-page-size=16384`).
-- **Display & Notch:** 1125×2436 OLED (458 dpi / 3x scale, 90 px notch depth) configured via `overlay/frameworks/base/core/res/res/values/config.xml` using the verified iPhone X display cutout geometry.
-- **Boot Contract:** Uses Orchard's BLS Type #1 XBOOTLDR layout so LineageOS 24 can boot directly through `OrchardLinux/m1n1` (even dual-booted alongside Omarchy A).
+## Build targets
 
-## Building with LineageOS 24
+In a synced [LineageOS 24.0 checkout](https://github.com/LineageOS/android/tree/lineage-24.0),
+place this repository at `device/apple/d22` and
+[`loi-vendor-a11`](https://github.com/LinageOniPhone/loi-vendor-a11) at
+`vendor/apple/a11`. Select the product matching the phone.
 
 ```sh
-# Inside a LineageOS 24 (lineage-24.0 / android-17) source tree:
-git clone https://github.com/LinageOniPhone/loi-device-d22 device/apple/d22
-git clone https://github.com/LinageOniPhone/loi-vendor-a11 vendor/apple/a11
 source build/envsetup.sh
-breakfast d22
-mka vendorimage bootimage
+breakfast d22       # For iPhone10,3
+# breakfast d221   # For iPhone10,6
+get_build_var TARGET_DEVICE
+get_build_var TARGET_MAX_PAGE_SIZE_SUPPORTED
+get_build_var TARGET_NO_BIONIC_PAGE_SIZE_MACRO
+m ramdisk vendorimage systemimage
 ```
 
-For booting a **pre-built LineageOS 24 ARM64 GSI** instead of compiling all of AOSP, build only `vendorimage` (or stage `loi-vendor-a11`) and install with `loi install --gsi <lineage-24-gsi.img>`.
+The first command should report the selected board and the page-size
+checks should report `16384` and `true`. The build targets are intended
+to produce `ramdisk.img`, `vendor.img`, and `system.img` in the selected
+product output directory. The boot contract uses that ramdisk as a Linux
+initramfs alongside the board-specific DTB and separately built 16 KiB
+kernel from [`loi-kernel-apple`](https://github.com/LinageOniPhone/loi-kernel-apple).
+
+Android first-stage init looks up `/fstab.apple_a11` in the ramdisk using
+`androidboot.hardware=apple_a11`. The build also installs the fstab as
+`/vendor/etc/fstab.apple_a11`, vendor init configuration under
+`/vendor/etc/init`, and ueventd rules at `/vendor/etc/ueventd.rc`.
+The fstab, Android image filesystem, and partition labels must agree
+before first-stage mounting can be tested.
+
+## Bring-up status
+
+The full LineageOS build and Android boot remain unverified on both
+boards. A boot test still needs actual partition discovery, Android
+vendor SELinux policy and VINTF compatibility, and working HALs. Kernel
+driver availability on Linux does not establish Android support for
+graphics, audio, Wi-Fi, Bluetooth, sensors, haptics, GNSS, cameras,
+cellular service, or suspend and resume.
