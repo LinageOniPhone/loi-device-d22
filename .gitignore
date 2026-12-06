@@ -1,0 +1,5 @@
+/out
+/prebuilt
+*.img
+*.dtb
+*.im4p
