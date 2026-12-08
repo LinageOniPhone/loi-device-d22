@@ -18,7 +18,9 @@ PRODUCT_NO_BIONIC_PAGE_SIZE_MACRO := true
 PRODUCT_BUILD_RAMDISK_IMAGE := true
 PRODUCT_BUILD_BOOT_IMAGE := false
 PRODUCT_BUILD_RECOVERY_IMAGE := false
-PRODUCT_PACKAGES += init_first_stage
+PRODUCT_PACKAGES += \
+    init_first_stage \
+    D22DisplayOverlay
 
 # Vendor layer (HAL packages, fstab/init/ueventd, staged IPSW firmware) is owned
 # by LinageOniPhone/loi-vendor-a11, checked out at vendor/apple/a11.

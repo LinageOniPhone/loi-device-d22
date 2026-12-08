@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  iPhone X (d22 / d221) OLED Display Cutout & Status Bar Overlay
-  Panel geometry: 1125x2436. Android logical density: 480 dpi (3x scale).
-  Cutout dimensions are initial values for display bring-up.
+  iPhone X (d22 / d221) Full Edge-to-Edge 1125x2436 OLED Display Overlay
+  Physical panel: 1125x2436 (62x135 mm, 458 PPI, 3x / 480 dpi).
 -->
 <resources>
     <string translatable="false" name="config_mainBuiltInDisplayCutout">
-        M -313,0 L -313,90 L 313,90 L 313,0 Z
+        M -320,0 C -313,0 -312,6 -312,18 L -312,50 C -312,72 -294,90 -272,90 L 272,90 C 294,90 312,72 312,50 L 312,18 C 312,6 313,0 320,0 Z
     </string>
-    <bool name="config_fillMainBuiltInDisplayCutout">true</bool>
-    <dimen name="status_bar_height_portrait">32dp</dimen>
+    <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
+    <dimen name="status_bar_height_portrait">44dp</dimen>
     <dimen name="rounded_corner_radius">39dp</dimen>
+    <dimen name="rounded_corner_radius_top">39dp</dimen>
+    <dimen name="rounded_corner_radius_bottom">39dp</dimen>
 </resources>

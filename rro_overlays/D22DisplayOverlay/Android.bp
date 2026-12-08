@@ -1,0 +1,7 @@
+runtime_resource_overlay {
+    name: "D22DisplayOverlay",
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.xml",
+    vendor: true,
+    sdk_version: "current",
+}
