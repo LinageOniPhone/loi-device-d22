@@ -8,7 +8,10 @@
         M -320,0 C -313,0 -312,6 -312,18 L -312,50 C -312,72 -294,90 -272,90 L 272,90 C 294,90 312,72 312,50 L 312,18 C 312,6 313,0 320,0 Z
     </string>
     <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
+    <bool name="config_showNavigationBar">true</bool>
     <dimen name="status_bar_height_portrait">44dp</dimen>
+    <dimen name="navigation_bar_height">56dp</dimen>
+    <dimen name="navigation_bar_frame_height">56dp</dimen>
     <dimen name="rounded_corner_radius">39dp</dimen>
     <dimen name="rounded_corner_radius_top">39dp</dimen>
     <dimen name="rounded_corner_radius_bottom">39dp</dimen>
