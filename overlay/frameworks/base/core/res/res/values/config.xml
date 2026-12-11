@@ -20,8 +20,10 @@
     <dimen name="rounded_corner_radius_top">39dp</dimen>
     <dimen name="rounded_corner_radius_bottom">39dp</dimen>
 
-    <!-- iPhone X OLED panel brightness calibration (11-bit DCS apple-dsi-bl, 0-2047). -->
-    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.071</item>
+    <!-- iPhone X OLED panel brightness calibration (11-bit DCS apple-dsi-bl, 0-2047).
+         Floor is in linear backlight space for drm_hwcomposer's HLG mapping:
+         HlgOetf(0.00185) * 2047 = raw 152. See D22DisplayOverlay. -->
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.00185</item>
     <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
     <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.36</item>
     <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.0</item>

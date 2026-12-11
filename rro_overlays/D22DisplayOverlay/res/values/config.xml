@@ -25,13 +25,17 @@
     <dimen name="rounded_corner_radius_bottom">39dp</dimen>
 
     <!-- iPhone X OLED panel brightness calibration (11-bit DCS apple-dsi-bl, 0-2047).
-         Measured on hardware: panel shows no visible step below raw 152/2047
-         (8-bit 19 via lights HAL). BrightnessSynchronizer maps 0.071 to 8-bit 19
-         (round(1 + 0.071 * 254) = 19). With the two-point backlight/nits table,
-         DisplayDeviceConfig clamps mBacklight to [0.071, 1.0] and maps slider
-         0.0-1.0 linearly across the visible range [152-2047]; dim level 0.0
-         maps through the table to the same 152 floor. -->
-    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.071</item>
+         Real path: DisplayPowerController -> SurfaceControl -> HWC3
+         (drm_hwcomposer SysfsBacklightController), not the lights HAL. The
+         kernel reports scale=non-linear, so drm_hwcomposer writes
+         int(2047 * HlgOetf(backlight)). The floor is therefore given in linear
+         backlight space: HlgOetf(0.00185) * 2047 = 152, the measured lowest
+         visible raw level. DisplayDeviceConfig clamps mBacklight to
+         [0.00185, 1.0] and renormalizes brightness 0.0-1.0 onto it, so slider
+         minimum and dim (0.0) both land on raw 152 and maximum on 2046-2047.
+         Was 0.071 (an 8-bit lights-HAL value): through HLG that gave raw 944
+         at minimum/dim and 1257 for screen_brightness 19. -->
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.00185</item>
     <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
     <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.36</item>
     <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.0</item>
