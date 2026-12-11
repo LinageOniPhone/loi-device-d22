@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  iPhone X (d22 / d221) SystemUI Ear Padding & Keyguard Status Bar Overlay
+  Physical panel: 1125x2436 with 90 px sensor housing and 39dp rounded corners.
+  Keeps status bar items clear of the top rounded corners inside the left/right
+  ears beside the notch and aligns the lock screen status bar with them.
+-->
+<resources>
+    <!-- Keep status bar items clear of the top rounded corners and centred in
+         the left/right ears beside the sensor housing. -->
+    <dimen name="rounded_corner_content_padding">50px</dimen>
+    <!-- Shift status bar items 20 px down inside the 90 px housing band so
+         they sit vertically centred around y=55 px in the ears. -->
+    <dimen name="status_bar_padding_top">20px</dimen>
+    <!-- Lock screen status bar view height (with the same 20 px top padding)
+         so keyguard icons align with the home status bar at y=55 px. -->
+    <dimen name="status_bar_header_height_keyguard">90px</dimen>
+</resources>

@@ -35,7 +35,8 @@ PRODUCT_BUILD_BOOT_IMAGE := false
 PRODUCT_BUILD_RECOVERY_IMAGE := false
 PRODUCT_PACKAGES += \
     init_first_stage \
-    D22DisplayOverlay
+    D22DisplayOverlay \
+    D22SystemUIOverlay
 
 # Vendor layer (HAL packages, fstab/init/ueventd, staged IPSW firmware) is owned
 # by LinageOniPhone/loi-vendor-a11, checked out at vendor/apple/a11.

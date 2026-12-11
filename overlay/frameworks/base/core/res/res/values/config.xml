@@ -7,12 +7,30 @@
     <string translatable="false" name="config_mainBuiltInDisplayCutout">
         M -320,0 C -313,0 -312,6 -312,18 L -312,50 C -312,72 -294,90 -272,90 L 272,90 C 294,90 312,72 312,50 L 312,18 C 312,6 313,0 320,0 Z
     </string>
+    <string translatable="false" name="config_mainBuiltInDisplayCutoutRectApproximation">
+        M -320,0 L -320,90 L 320,90 L 320,0 Z
+    </string>
     <bool name="config_fillMainBuiltInDisplayCutout">false</bool>
     <bool name="config_showNavigationBar">true</bool>
     <dimen name="status_bar_height_portrait">44dp</dimen>
+    <dimen name="status_bar_height_landscape">28dp</dimen>
     <dimen name="navigation_bar_height">56dp</dimen>
     <dimen name="navigation_bar_frame_height">56dp</dimen>
     <dimen name="rounded_corner_radius">39dp</dimen>
     <dimen name="rounded_corner_radius_top">39dp</dimen>
     <dimen name="rounded_corner_radius_bottom">39dp</dimen>
+
+    <!-- iPhone X OLED panel brightness calibration (11-bit DCS apple-dsi-bl, 0-2047). -->
+    <item name="config_screenBrightnessSettingMinimumFloat" format="float" type="dimen">0.071</item>
+    <item name="config_screenBrightnessSettingMaximumFloat" format="float" type="dimen">1.0</item>
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">0.36</item>
+    <item name="config_screenBrightnessDimFloat" format="float" type="dimen">0.0</item>
+    <integer-array name="config_screenBrightnessBacklight">
+        <item>1</item>
+        <item>255</item>
+    </integer-array>
+    <array name="config_screenBrightnessNits">
+        <item>1.0</item>
+        <item>625.0</item>
+    </array>
 </resources>
