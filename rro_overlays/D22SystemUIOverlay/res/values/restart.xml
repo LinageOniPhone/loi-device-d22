@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- On tethered A11, the ordinary reset returns to Apple's boot chain. -->
-    <string name="global_action_restart_system">Restart to iOS</string>
+    <!-- System restart uses kexec warm restart back into Android; Bootloader triggers
+         hardware reset back into Apple iOS. -->
+    <string name="global_action_restart_system">Restart Android</string>
+    <string name="global_action_restart_bootloader">Restart to iOS</string>
 </resources>
